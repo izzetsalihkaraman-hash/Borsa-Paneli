@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borsa Takip Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Bildirim (Toast) Konteyneri -->
+<div id="toast-container" class="toast-container"></div>
+    <div class="wallpaper-selector">
+    <span class="theme-title">Tema:</span>
+    <button onclick="changeWallpaper('default')" class="wall-btn">Orijinal</button>
+    <button onclick="changeWallpaper('abstract')" class="wall-btn">Soyut</button>
+    <button onclick="changeWallpaper('synthwave')" class="wall-btn">Synthwave</button>
+</div>
+
+    <!-- Üst Bilgi Barı -->
+    <header class="top-bar">
+        <div id="london-zone" class="status-badge">
+            <span class="dot"></span> London Kill Zone Aktif <span class="time">EST 04:53:45</span>
+        </div>
+    </header>
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+
+    <!-- Kartlar Alanı -->
+    <main class="dashboard-grid">
+        
+        <!-- Bitcoin -->
+        <div class="card" id="card-btc">
+            <div class="card-header">
+                <div class="coin-info">
+                    <img src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" alt="BTC" class="coin-icon">
+                    <div>
+                        <h3>Bitcoin</h3>
+                        <span class="symbol">BTC</span>
+                        <div class="timeframe-selector">
+    <button onclick="changeTimeframe('bitcoin', 1, this)" class="tf-btn">1G</button>
+    <button onclick="changeTimeframe('bitcoin', 7, this)" class="tf-btn active">7G</button>
+    <button onclick="changeTimeframe('bitcoin', 30, this)" class="tf-btn">30G</button>
+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-row">
+                <span class="price" id="price-btc">$66,208.00</span>
+                <span class="badge positive">+3.48%</span>
+            </div>
+
+            <div class="card-stats">
+                <span>H: <strong id="high-btc">$66,274.00</strong></span>
+                <span>L: <strong id="low-btc">$63,967.00</strong></span>
+            </div>
+
+            <!-- TradingView Mum Grafiği Alanı -->
+            <div class="chart-container" id="chart-btc"></div>
+
+            <!-- Hedef Fiyat / Alert Alanı -->
+            <div class="alert-box">
+                <input type="number" id="alert-input-btc" placeholder="Hedef fiyat ($)">
+                <button onclick="setAlert('btc')">Ayarla</button>
+            </div>
+        </div>
+
+        <!-- Ethereum -->
+        <div class="card" id="card-eth">
+            <div class="card-header">
+                <div class="coin-info">
+                    <img src="https://assets.coingecko.com/coins/images/279/large/ethereum.png" alt="ETH" class="coin-icon">
+                    <div>
+                        <h3>Ethereum</h3>
+                        <span class="symbol">ETH</span>
+                        <div class="timeframe-selector">
+    <button onclick="changeTimeframe('ethereum', 1, this)" class="tf-btn">1G</button>
+    <button onclick="changeTimeframe('ethereum', 7, this)" class="tf-btn active">7G</button>
+    <button onclick="changeTimeframe('ethereum', 30, this)" class="tf-btn">30G</button>
+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-row">
+                <span class="price" id="price-eth">$1,939.33</span>
+                <span class="badge positive">+4.33%</span>
+            </div>
+
+            <div class="card-stats">
+                <span>H: <strong id="high-eth">$1,946.42</strong></span>
+                <span>L: <strong id="low-eth">$1,856.39</strong></span>
+            </div>
+
+            <!-- TradingView Mum Grafiği Alanı -->
+            <div class="chart-container" id="chart-eth"></div>
+
+            <div class="alert-box">
+                <input type="number" id="alert-input-eth" placeholder="Hedef fiyat ($)">
+                <button onclick="setAlert('eth')">Ayarla</button>
+            </div>
+        </div>
+
+        <!-- Solana -->
+        <div class="card" id="card-sol">
+            <div class="card-header">
+                <div class="coin-info">
+                    <img src="https://assets.coingecko.com/coins/images/4128/large/solana.png" alt="SOL" class="coin-icon">
+                    <div>
+                        <h3>Solana</h3>
+                        <span class="symbol">SOL</span>
+                        <div class="timeframe-selector">
+    <button onclick="changeTimeframe('solana', 1, this)" class="tf-btn">1G</button>
+    <button onclick="changeTimeframe('solana', 7, this)" class="tf-btn active">7G</button>
+    <button onclick="changeTimeframe('solana', 30, this)" class="tf-btn">30G</button>
+</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="price-row">
+                <span class="price" id="price-sol">$78.38</span>
+                <span class="badge positive">+3.05%</span>
+            </div>
+
+            <div class="card-stats">
+                <span>H: <strong id="high-sol">$78.64</strong></span>
+                <span>L: <strong id="low-sol">$75.95</strong></span>
+            </div>
+
+            <!-- TradingView Mum Grafiği Alanı -->
+            <div class="chart-container" id="chart-sol"></div>
+
+            <div class="alert-box">
+                <input type="number" id="alert-input-sol" placeholder="Hedef fiyat ($)">
+                <button onclick="setAlert('sol')">Ayarla</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        Veri kaynakları: <strong>CoinGecko</strong> (kripto) - <strong>TerminalFeed</strong> (hisse)
+    </footer>
+
+    <!-- TradingView Lightweight Charts Kütüphanesi -->
+    <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

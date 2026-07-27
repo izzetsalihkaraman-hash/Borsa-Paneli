@@ -1,0 +1,424 @@
+/* Genel Sayfa Düzeni */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-image: url("https://images.unsplash.com/photo-1557672172-298e090bd0f1?q=80&w=2000&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background 0.5s ease;
+}
+/* Üst Bilgi Barı */
+.top-bar {
+    max-width: 1400px;
+    margin: 0 auto 20px auto;
+}
+
+.status-badge {
+    background-color: #121824;
+    border: 1px solid #1e293b;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-badge .dot {
+    width: 8px;
+    height: 8px;
+    background-color: #a855f7;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #a855f7;
+}
+
+.status-badge .time {
+    color: #64748b;
+    margin-left: 10px;
+}
+
+/* Kartlar Grid (Izgara) Yapısı */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Borsa Kartı */
+.card {
+    background-color: #121824;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: #334155;
+}
+
+/* Kart Başlığı ve Coin Bilgisi */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.coin-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.coin-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.coin-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.symbol {
+    font-size: 12px;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+/* Fiyat ve Yüzde Değişimi */
+.price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.price {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.badge.positive {
+    background-color: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.badge.negative {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* 24s Yüksek / Düşük Bilgileri */
+.card-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.card-stats strong {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+/* Grafik Alanı */
+.chart-container {
+    width: 100%;
+    height: 160px;
+    margin: 8px 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Alarm ve Input Kutusu */
+.alert-box {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.alert-box input {
+    flex: 1;
+    background-color: #0b0e14;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #ffffff;
+    font-size: 13px;
+    outline: none;
+}
+
+.alert-box input::placeholder {
+    color: #475569;
+}
+
+.alert-box input:focus {
+    border-color: #3b82f6;
+}
+
+.alert-box button {
+    background-color: #1e293b;
+    color: #3b82f6;
+    border: 1px solid #334155;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.alert-box button:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+/* Alt Bilgi */
+.footer {
+    text-align: center;
+    font-size: 12px;
+    color: #475569;
+    margin-top: 40px;
+    padding-bottom: 20px;
+}
+.chart-container {
+    width: 100%;
+    height: 140px; /* Grafik yüksekliğini sabitliyoruz */
+    margin: 10px 0;
+    position: relative;
+}
+/* 1. Kartlara Derinlik ve Havalanma (Hover) Efekti */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4); /* Fareyle üzerine gelince hafif gölge */
+}
+
+/* 2. Sol Üstteki "London Kill Zone" Göstergesi İçin Yanıp Sönme (Pulse) Animasyonu */
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+}
+
+/* Görseldeki mor noktanın class'ını hedefliyoruz (status-dot vb. bir isimdeyse ona uyarlayabilirsin) */
+.status-dot--live, .london-zone-dot { 
+    border-radius: 50%;
+    animation: pulseGlow 2s infinite;
+}
+
+/* 3. Hedef Fiyat Inputu ve Butonu İçin Etkileşim Geliştirmeleri */
+.card input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card input:focus {
+    outline: none;
+    border-color: #3b82f6; /* Tıklanınca belirginleşen mavi kenarlık */
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.card button {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.card button:hover {
+    filter: brightness(1.2); /* Üzerine gelince parlasın */
+}
+
+.card button:active {
+    transform: scale(0.95); /* Tıklama hissi vermek için hafif küçülme */
+}
+
+.card {
+    background: rgba(30, 30, 40, 0.4); /* Yarı saydam koyu renk */
+    backdrop-filter: blur(12px); /* Arkadaki nesneleri bulanıklaştırma */
+    -webkit-backdrop-filter: blur(12px); /* Safari desteği */
+    border: 1px solid rgba(255, 255, 255, 0.06); /* Çok ince, zarif bir dış çizgi */
+    border-radius: 16px; /* Daha yumuşak köşeler */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+/* Yeşiller için */
+.badge-positive, .text-green-500 {
+    background: rgba(34, 197, 94, 0.1);
+    color: #4ade80;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.1);
+}
+
+/* Kırmızılar için */
+.badge-negative, .text-red-500 {
+    background: rgba(239, 68, 68, 0.1);
+    color: #f87171;
+    padding: 2px 6px;
+    border-radius: 6px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.1);
+}
+/* Hedef Fiyat Giriş Kutusu - Tüm Temalarla Uyumlu */
+.card input {
+    background: rgba(0, 0, 0, 0.35); /* Arka planı koyulaştırarak üstündeki yazıyı okunur kılar */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff !important; /* Yazı rengini her temada net beyaz yapar */
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+/* Kullanıcı kutuya yazı yazarken veya tıkladığında */
+.card input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+/* Kutu içindeki placeholder (Yazı yokken görünen gri ipucu metni) rengi */
+.card input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+.card button {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); /* Şık bir mavi geçiş */
+    border: 1px solid rgba(59, 130, 246, 0.4);
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+/* Duvar Kağıdı Seçici Menüsü */
+.wallpaper-selector {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: rgba(30, 30, 40, 0.4);
+    padding: 10px 16px;
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    z-index: 100;
+}
+
+.theme-title {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-right: 4px;
+}
+
+.wall-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wall-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+/* Bildirim (Toast) Konteyneri */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 1000;
+}
+
+/* Bildirim Kartı Tasarımı */
+.toast {
+    background: rgba(30, 30, 40, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-left: 4px solid #3b82f6;
+    border-radius: 8px;
+    padding: 16px 20px;
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    transform: translateX(120%); /* Başlangıçta ekranın dışında durur */
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Animasyon Sınıfı */
+.toast.show {
+    transform: translateX(0); /* Ekrana kayarak girer */
+}
+/* Zaman Dilimi Konteyneri */
+.timeframe-selector {
+    display: flex;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 3px;
+    border-radius: 6px;
+    width: fit-content;
+    margin-bottom: 8px;
+}
+
+/* Zaman Dilimi Butonları */
+.tf-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tf-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Aktif (Seçili) Buton Stili */
+.tf-btn.active {
+    background: #3b82f6;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
